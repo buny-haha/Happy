@@ -1,0 +1,2230 @@
+
+
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>CJJH 314｜青春回憶手帳</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Yomogi&display=swap');
+
+:root{
+
+  --blue:#78c9e8;
+
+  --deep:#367d9e;
+
+  --yellow:#ffe18a;
+
+  --pink:#ffb9c9;
+
+  --green:#b9dfc4;
+
+  --purple:#cfc3f5;
+
+  --paper:#fffdf5;
+
+  --ink:#435d70;
+
+}
+
+*{
+
+  box-sizing:border-box;
+
+}
+
+html{
+
+  scroll-behavior:smooth;
+
+}
+
+body{
+
+  margin:0;
+
+  background:#fffdf5;
+
+  color:var(--ink);
+
+  font-family:'Noto Sans TC',sans-serif;
+
+}
+
+button,input,textarea{
+
+  font:inherit;
+
+}
+
+button{
+
+  cursor:pointer;
+
+}
+
+[hidden]{
+
+  display:none!important;
+
+}
+
+/* =========================
+
+   第一頁：入口
+
+========================= */
+
+#gate{
+
+  min-height:100vh;
+
+  min-height:100svh;
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:25px;
+
+  background:
+
+    linear-gradient(
+
+      180deg,
+
+      #8ed4f1 0%,
+
+      #c3eaf7 55%,
+
+      #fff3d2 100%
+
+    );
+
+}
+
+.gate-sun{
+
+  position:absolute;
+
+  width:125px;
+
+  height:125px;
+
+  border-radius:50%;
+
+  background:#ffe28e;
+
+  top:9%;
+
+  right:13%;
+
+  box-shadow:0 0 0 15px #ffe9ad55,
+
+             0 0 55px #fff0bb;
+
+}
+
+.gate-cloud{
+
+  position:absolute;
+
+  width:150px;
+
+  height:45px;
+
+  border-radius:50px;
+
+  background:#ffffffb9;
+
+}
+
+.gate-cloud:before,
+
+.gate-cloud:after{
+
+  content:"";
+
+  position:absolute;
+
+  background:inherit;
+
+  border-radius:50%;
+
+}
+
+.gate-cloud:before{
+
+  width:65px;
+
+  height:65px;
+
+  top:-28px;
+
+  left:25px;
+
+}
+
+.gate-cloud:after{
+
+  width:78px;
+
+  height:78px;
+
+  top:-40px;
+
+  right:18px;
+
+}
+
+.gc1{
+
+  left:-35px;
+
+  top:24%;
+
+}
+
+.gc2{
+
+  right:-50px;
+
+  bottom:17%;
+
+  transform:scale(1.4);
+
+}
+
+.gc3{
+
+  left:15%;
+
+  bottom:8%;
+
+  transform:scale(.7);
+
+}
+
+.gate-card{
+
+  width:min(470px,100%);
+
+  position:relative;
+
+  z-index:2;
+
+  background:#fffdf1;
+
+  padding:45px 32px 38px;
+
+  border:3px solid white;
+
+  border-radius:8px 18px 8px 18px;
+
+  box-shadow:8px 9px 0 #5ba8c65a;
+
+  text-align:center;
+
+  transform:rotate(-1deg);
+
+}
+
+.gate-card:before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:9px;
+
+  border:2px dashed #c4dce4;
+
+  border-radius:5px 14px 5px 14px;
+
+  pointer-events:none;
+
+}
+
+.gate-inner{
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+.gate-tag{
+
+  display:inline-block;
+
+  background:#ffe49a;
+
+  padding:7px 17px;
+
+  border-radius:30px;
+
+  font-size:11px;
+
+  font-weight:800;
+
+  letter-spacing:2px;
+
+  transform:rotate(2deg);
+
+}
+
+.gate-title{
+
+  font-size:clamp(32px,8vw,47px);
+
+  font-weight:900;
+
+  color:#3985a5;
+
+  letter-spacing:2px;
+
+  margin:22px 0 5px;
+
+  text-shadow:3px 3px 0 #d4eff7;
+
+}
+
+.gate-english{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:19px;
+
+  color:#f19aa9;
+
+  letter-spacing:3px;
+
+}
+
+.gate-doodle{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:17px;
+
+  color:#86a9b7;
+
+  margin:20px 0 24px;
+
+  transform:rotate(-2deg);
+
+}
+
+.gate-question{
+
+  font-size:12px;
+
+  letter-spacing:3px;
+
+  color:#89a4af;
+
+}
+
+.gate-hint{
+
+  font-size:24px;
+
+  font-weight:900;
+
+  color:#e995a5;
+
+  margin:8px 0 23px;
+
+}
+
+.password{
+
+  display:block;
+
+  width:100%;
+
+  padding:13px;
+
+  border:0;
+
+  border-bottom:2px dashed #a9d4df;
+
+  outline:none;
+
+  background:transparent;
+
+  text-align:center;
+
+  letter-spacing:3px;
+
+  color:#477a90;
+
+}
+
+.password:focus{
+
+  border-color:#f2a9b7;
+
+}
+
+.enter{
+
+  border:0;
+
+  margin-top:25px;
+
+  padding:13px 40px;
+
+  background:#ffb9c9;
+
+  color:#714e61;
+
+  border-radius:30px;
+
+  font-weight:800;
+
+  letter-spacing:3px;
+
+  box-shadow:0 5px 0 #e99bac;
+
+  transition:.2s;
+
+}
+
+.enter:hover{
+
+  transform:translateY(3px);
+
+  box-shadow:0 2px 0 #e99bac;
+
+}
+
+.gate-footer{
+
+  margin-top:28px;
+
+  font-family:'Fredoka',sans-serif;
+
+  color:#9bb8c2;
+
+  font-size:11px;
+
+  letter-spacing:3px;
+
+}
+
+/* =========================
+
+   第二頁：主視覺
+
+========================= */
+
+#site{
+
+  display:none;
+
+}
+
+.hero{
+
+  min-height:510px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  padding:100px 20px 105px;
+
+  text-align:center;
+
+  background:
+
+    linear-gradient(
+
+      180deg,
+
+      #8fd5f1,
+
+      #c4ebf6 70%,
+
+      #fff5d9
+
+    );
+
+}
+
+.hero-sun{
+
+  position:absolute;
+
+  top:65px;
+
+  right:13%;
+
+  width:130px;
+
+  height:130px;
+
+  border-radius:50%;
+
+  background:#ffe28c;
+
+  box-shadow:0 0 0 17px #fff0b955,
+
+             0 0 60px #fff0b9;
+
+}
+
+.hero-cloud{
+
+  position:absolute;
+
+  width:180px;
+
+  height:50px;
+
+  border-radius:50px;
+
+  background:#ffffffbd;
+
+}
+
+.hero-cloud:before,
+
+.hero-cloud:after{
+
+  content:"";
+
+  position:absolute;
+
+  background:inherit;
+
+  border-radius:50%;
+
+}
+
+.hero-cloud:before{
+
+  width:80px;
+
+  height:80px;
+
+  top:-35px;
+
+  left:25px;
+
+}
+
+.hero-cloud:after{
+
+  width:90px;
+
+  height:90px;
+
+  top:-45px;
+
+  right:20px;
+
+}
+
+.hc1{
+
+  top:175px;
+
+  left:-45px;
+
+}
+
+.hc2{
+
+  right:-55px;
+
+  bottom:100px;
+
+  transform:scale(1.4);
+
+}
+
+.hc3{
+
+  left:20%;
+
+  bottom:48px;
+
+  transform:scale(.7);
+
+}
+
+.hero-content{
+
+  position:relative;
+
+  z-index:2;
+
+}
+
+.hero-label{
+
+  display:inline-block;
+
+  padding:8px 20px;
+
+  background:#fff8df;
+
+  border-radius:30px;
+
+  color:#6b99a9;
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:12px;
+
+  letter-spacing:3px;
+
+  transform:rotate(-2deg);
+
+}
+
+.hero h1{
+
+  font-size:clamp(42px,9vw,76px);
+
+  font-weight:900;
+
+  letter-spacing:4px;
+
+  color:#327d9d;
+
+  margin:24px 0 8px;
+
+  text-shadow:4px 4px 0 #ffffffa6;
+
+}
+
+.hero-en{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:clamp(20px,4vw,29px);
+
+  letter-spacing:4px;
+
+  color:#e88f9e;
+
+}
+
+.hero-desc{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:17px;
+
+  color:#64899a;
+
+  margin-top:24px;
+
+}
+
+.hero-sticker{
+
+  display:inline-block;
+
+  margin-top:30px;
+
+  background:#fff;
+
+  padding:10px 20px;
+
+  border-radius:5px;
+
+  color:#6e9caf;
+
+  font-size:11px;
+
+  font-weight:800;
+
+  transform:rotate(2deg);
+
+  box-shadow:3px 4px 0 #7dbed15c;
+
+}
+
+/* =========================
+
+   導覽列
+
+========================= */
+
+.nav{
+
+  position:sticky;
+
+  top:0;
+
+  z-index:20;
+
+  display:flex;
+
+  justify-content:center;
+
+  flex-wrap:wrap;
+
+  gap:12px 32px;
+
+  padding:15px 12px;
+
+  background:#fffdf0ed;
+
+  border-bottom:2px dashed #c5e4ed;
+
+  backdrop-filter:blur(10px);
+
+}
+
+.nav a{
+
+  color:#62899a;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  letter-spacing:2px;
+
+}
+
+.nav a:hover{
+
+  color:#ed9eae;
+
+}
+
+/* =========================
+
+   區塊共用
+
+========================= */
+
+.section{
+
+  padding:82px 22px;
+
+}
+
+.section-inner{
+
+  width:min(1050px,100%);
+
+  margin:auto;
+
+}
+
+.section-heading{
+
+  text-align:center;
+
+  margin-bottom:42px;
+
+}
+
+.section-heading h2{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:clamp(32px,6vw,46px);
+
+  color:#4489a4;
+
+  margin:0;
+
+  letter-spacing:2px;
+
+}
+
+.section-heading p{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:17px;
+
+  color:#e59aaa;
+
+  margin:7px 0 0;
+
+}
+
+.heading-decoration{
+
+  width:55px;
+
+  height:5px;
+
+  background:#ffdb89;
+
+  border-radius:10px;
+
+  margin:17px auto 0;
+
+}
+
+.intro-note{
+
+  text-align:center;
+
+  font-size:13px;
+
+  line-height:2;
+
+  color:#819ca8;
+
+  margin:-12px auto 35px;
+
+}
+
+/* =========================
+
+   畢業話
+
+========================= */
+
+#messages{
+
+  background:#fffdf5;
+
+}
+
+.message-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:23px;
+
+}
+
+.message-card{
+
+  position:relative;
+
+  padding:27px 25px;
+
+  min-height:175px;
+
+  border-radius:5px 16px 5px 16px;
+
+  box-shadow:3px 5px 0 #d9e7e9;
+
+  transition:.2s;
+
+}
+
+.message-card:nth-child(4n+1){
+
+  background:#fff0b9;
+
+  transform:rotate(-1deg);
+
+}
+
+.message-card:nth-child(4n+2){
+
+  background:#fce0e7;
+
+  transform:rotate(1deg);
+
+}
+
+.message-card:nth-child(4n+3){
+
+  background:#dff2e4;
+
+  transform:rotate(-.7deg);
+
+}
+
+.message-card:nth-child(4n){
+
+  background:#dff0fa;
+
+  transform:rotate(.8deg);
+
+}
+
+.message-card:hover{
+
+  transform:rotate(0deg) translateY(-4px);
+
+}
+
+.message-number{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:14px;
+
+  color:#93aeb8;
+
+  letter-spacing:2px;
+
+}
+
+.message-author{
+
+  font-size:18px;
+
+  font-weight:900;
+
+  color:#496f80;
+
+  margin:12px 0;
+
+}
+
+.message-content{
+
+  font-size:13px;
+
+  line-height:2;
+
+  white-space:pre-wrap;
+
+  color:#647d88;
+
+}
+
+.message-placeholder{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:14px;
+
+  color:#91a3aa;
+
+}
+
+/* =========================
+
+   34間房間
+
+========================= */
+
+#rooms{
+
+  background:#eaf7fb;
+
+  background-image:
+
+    radial-gradient(#b8dfeb 1px,transparent 1px);
+
+  background-size:20px 20px;
+
+}
+
+.rooms-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(6,minmax(0,1fr));
+
+  gap:13px;
+
+}
+
+.room{
+
+  min-height:112px;
+
+  border:2px dashed #a8d2e0;
+
+  border-radius:12px;
+
+  background:#fffdf5;
+
+  color:#54869c;
+
+  transition:.2s;
+
+}
+
+.room:nth-child(4n+1){
+
+  background:#fff1bd;
+
+}
+
+.room:nth-child(4n+2){
+
+  background:#ffe4e9;
+
+}
+
+.room:nth-child(4n+3){
+
+  background:#e1f2e5;
+
+}
+
+.room:nth-child(4n){
+
+  background:#e1f1fa;
+
+}
+
+.room:hover{
+
+  transform:translateY(-5px) rotate(-2deg);
+
+  border-style:solid;
+
+  box-shadow:0 7px 0 #a9d4df;
+
+}
+
+.room-number{
+
+  display:block;
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:31px;
+
+  font-weight:700;
+
+}
+
+.room-caption{
+
+  display:block;
+
+  font-family:'Yomogi',cursive;
+
+  font-size:13px;
+
+  margin-top:5px;
+
+}
+
+/* =========================
+
+   留言視窗
+
+========================= */
+
+.modal{
+
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:50;
+
+  padding:18px;
+
+  align-items:center;
+
+  justify-content:center;
+
+  background:#34586e88;
+
+}
+
+.modal.open{
+
+  display:flex;
+
+}
+
+.modal-box{
+
+  position:relative;
+
+  width:min(510px,100%);
+
+  max-height:88vh;
+
+  overflow:auto;
+
+  padding:35px 27px;
+
+  border-radius:12px;
+
+  background:#fffdf5;
+
+  box-shadow:8px 8px 0 #8bc9d6;
+
+}
+
+.modal-close{
+
+  position:absolute;
+
+  right:17px;
+
+  top:12px;
+
+  background:none;
+
+  border:0;
+
+  font-size:25px;
+
+  color:#89aab6;
+
+}
+
+.modal-title{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:34px;
+
+  color:#4489a4;
+
+}
+
+.modal-sub{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:15px;
+
+  color:#e59aaa;
+
+  margin:2px 0 22px;
+
+}
+
+.field-label{
+
+  display:block;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  color:#7294a2;
+
+  margin:14px 0 7px;
+
+}
+
+.modal input,
+
+.modal textarea{
+
+  width:100%;
+
+  padding:12px;
+
+  border:2px dashed #c5e0e8;
+
+  border-radius:7px;
+
+  outline:none;
+
+  background:#fff;
+
+  color:#435d70;
+
+  font-size:13px;
+
+}
+
+.modal textarea{
+
+  min-height:105px;
+
+  resize:vertical;
+
+  line-height:1.8;
+
+}
+
+.modal input:focus,
+
+.modal textarea:focus{
+
+  border-color:#f2a9b8;
+
+}
+
+.send{
+
+  margin-top:15px;
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:12px 27px;
+
+  background:#ffbdca;
+
+  color:#765464;
+
+  font-weight:800;
+
+  letter-spacing:2px;
+
+  box-shadow:0 4px 0 #e99cab;
+
+}
+
+.notes-title{
+
+  margin:27px 0 10px;
+
+  padding-top:20px;
+
+  border-top:2px dashed #d5e8ec;
+
+  font-size:13px;
+
+  font-weight:800;
+
+  color:#6d92a0;
+
+}
+
+.note-item{
+
+  padding:13px 0;
+
+  border-bottom:1px dashed #d9e8e9;
+
+}
+
+.note-name{
+
+  color:#e49aaa;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  margin-bottom:6px;
+
+}
+
+.note-body{
+
+  color:#607c89;
+
+  font-size:13px;
+
+  line-height:1.9;
+
+  white-space:pre-wrap;
+
+  overflow-wrap:anywhere;
+
+}
+
+.note-empty{
+
+  color:#9bb0b8;
+
+  font-family:'Yomogi',cursive;
+
+  font-size:14px;
+
+  padding:10px 0;
+
+}
+
+.storage-note{
+
+  font-size:10px;
+
+  line-height:1.8;
+
+  color:#9bafb6;
+
+  margin-top:20px;
+
+}
+
+/* =========================
+
+   照片庫
+
+========================= */
+
+#photos{
+
+  background:#fffdf5;
+
+}
+
+.photo-card{
+
+  max-width:760px;
+
+  margin:auto;
+
+  padding:45px 25px;
+
+  text-align:center;
+
+  background:#fff0bc;
+
+  border:3px dashed #e9c875;
+
+  border-radius:12px;
+
+  transform:rotate(-.5deg);
+
+}
+
+.photo-title{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:28px;
+
+  color:#648a96;
+
+  letter-spacing:2px;
+
+}
+
+.photo-description{
+
+  font-family:'Yomogi',cursive;
+
+  color:#829ba3;
+
+  font-size:16px;
+
+  line-height:2;
+
+  margin:17px 0;
+
+}
+
+.drive-link{
+
+  display:inline-block;
+
+  margin-top:15px;
+
+  padding:13px 29px;
+
+  border-radius:30px;
+
+  background:#efadba;
+
+  color:#fff;
+
+  font-size:12px;
+
+  font-weight:900;
+
+  letter-spacing:2px;
+
+  box-shadow:0 5px 0 #dc91a2;
+
+  transition:.2s;
+
+}
+
+.drive-link:hover{
+
+  transform:translateY(3px);
+
+  box-shadow:0 2px 0 #dc91a2;
+
+}
+
+/* =========================
+
+   頁尾
+
+========================= */
+
+footer{
+
+  padding:48px 20px;
+
+  text-align:center;
+
+  background:#82c9e2;
+
+  color:#fff;
+
+}
+
+.footer-title{
+
+  font-family:'Fredoka',sans-serif;
+
+  font-size:31px;
+
+  letter-spacing:3px;
+
+}
+
+.footer-sub{
+
+  font-family:'Yomogi',cursive;
+
+  font-size:15px;
+
+  margin-top:8px;
+
+}
+
+.footer-copy{
+
+  font-size:10px;
+
+  margin-top:24px;
+
+  letter-spacing:2px;
+
+  opacity:.85;
+
+}
+
+/* =========================
+
+   手機版
+
+========================= */
+
+@media(max-width:760px){
+
+  .message-grid{
+
+    grid-template-columns:1fr;
+
+    gap:18px;
+
+  }
+
+  .rooms-grid{
+
+    grid-template-columns:repeat(4,minmax(0,1fr));
+
+    gap:9px;
+
+  }
+
+  .room{
+
+    min-height:92px;
+
+  }
+
+  .hero{
+
+    min-height:440px;
+
+    padding-top:100px;
+
+  }
+
+  .hero-sun{
+
+    width:95px;
+
+    height:95px;
+
+    right:7%;
+
+    top:45px;
+
+  }
+
+  .section{
+
+    padding:65px 17px;
+
+  }
+
+}
+
+@media(max-width:430px){
+
+  .nav{
+
+    gap:13px;
+
+  }
+
+  .nav a{
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+  }
+
+  .rooms-grid{
+
+    grid-template-columns:repeat(3,minmax(0,1fr));
+
+  }
+
+  .gate-card{
+
+    padding:42px 22px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 第一頁 -->
+
+<main id="gate">
+
+  <div class="gate-sun"></div>
+
+  <div class="gate-cloud gc1"></div>
+
+  <div class="gate-cloud gc2"></div>
+
+  <div class="gate-cloud gc3"></div>
+
+  <div class="gate-card">
+
+    <div class="gate-inner">
+
+      <div class="gate-tag">✦ OUR CLASS MEMORY ✦</div>
+
+      <h1 class="gate-title">居仁314回憶錄</h1>
+
+      <div class="gate-english">HELLO, OUR YOUTH!</div>
+
+      <div class="gate-doodle">
+
+        一起收藏那些很普通、卻很珍貴的日子。
+
+      </div>
+
+      <div class="gate-question">小小通關問題</div>
+
+      <div class="gate-hint">我們班的寵物</div>
+
+      <input
+
+        id="password"
+
+        class="password"
+
+        type="password"
+
+        placeholder="在這裡輸入密碼..."
+
+        autocomplete="off"
+
+      >
+
+      <button class="enter" id="enterButton">
+
+        出發！進入回憶
+
+      </button>
+
+      <div class="gate-footer">
+
+        CJJH · CLASS 314
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- 第二頁 -->
+
+<div id="site">
+
+  <header class="hero">
+
+    <div class="hero-sun"></div>
+
+    <div class="hero-cloud hc1"></div>
+
+    <div class="hero-cloud hc2"></div>
+
+    <div class="hero-cloud hc3"></div>
+
+    <div class="hero-content">
+
+      <div class="hero-label">✦ THE BEST DAYS ✦</div>
+
+      <h1>居仁314回憶錄</h1>
+
+      <div class="hero-en">HELLO, OUR YOUTH!</div>
+
+      <p class="hero-desc">
+
+        那些年，我們一起寫下的故事。
+
+      </p>
+
+      <div class="hero-sticker">
+
+        2026 · CJJH 314 · FOREVER
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <nav class="nav">
+
+    <a href="#messages">畢業話</a>
+
+    <a href="#rooms">留言房間</a>
+
+    <a href="#photos">照片庫</a>
+
+  </nav>
+
+  <!-- 畢業話 -->
+
+  <section class="section" id="messages">
+
+    <div class="section-inner">
+
+      <div class="section-heading">
+
+        <h2>OUR MESSAGES</h2>
+
+        <p>把想說的話，好好寫下來。</p>
+
+        <div class="heading-decoration"></div>
+
+      </div>
+
+      <p class="intro-note">
+
+        每一份畢業話，都是我們留給這段青春的紀念。
+
+      </p>
+
+      <div class="message-grid">
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 01</div>
+
+          <h3 class="message-author">張采晴</h3>
+
+          <div class="message-placeholder">314的同學，畢業了耶，國中階段告一段落，我們都奔赴了各自的理想，朝著自己的夢想一步步往前走，能成為你們生命中一部分的同行者，我很榮幸，傷感話說太多了，帶你們來回憶一下吧…..一年級時英歌比賽，大家討論著要唱瑞克搖、要怎麼表演，雖然最後沒有選擇那首，選了count on me，但是結果很不錯啊，優勝耶！校慶時要做入場道具，幾個前美術生加非常厲害的我跟幾個同學在三天前趕進度，做了個大蛋糕卡片，花費了幾個早修、午休甚至下課，雖然很累，卻是在為我們自己的青春寫些有趣的回憶、還記得有次體育課，下了一場大雨，有些人淋著雨跑回來，有些人在操場邊等邊玩大冒險，最後被催回來時差幾分鐘就要補上一堂國文課了……隔宿露營時的營火晚會大家一起唱歌、跳舞、尖叫，闖關時的團結氣氛、喊口號、最後一天的烤肉，我們在那幾天留下了好多美好的回憶、我們班好幾次平均年紀第一，老師獎勵我們一邊煮火鍋一邊看電影，下午還有原本當天餐費去買的50嵐、把排球賽時第一場雖然輸給13班，我們班依舊滿懷希望去跟第二場的18班比，女生的其中一場硬是被我們拖到了延長賽到24分，雖然最後輸了，但我們沒有互相怪罪，反而安慰、鼓勵著旁邊的同學，或許贏得比賽不是真正重要的，重要的是我們玩的很開心，有遺憾，但是卻很青春、畢業旅行遇到颱風又怎樣！反正前幾天玩的很開心啊！姿雯老師、丁祥老師、筑靖老師、紹偉老師，那些離開的瞬間的傷心氣氛都還歷歷在目，結果轉眼間我們就已經要分開了，這個班級我們待了三年，留下很多美好的回憶跟青春的篇章，我們一起奮戰會考，又做了好多事情，最後，希望你們在接下來都開開心心的，不要跟自己很多壓力，每個人都超棒的！三年來那些溫馨的小舉動我現在還記得喔
+祝314的同學未來前途似錦，以後進台積電，但在努力的同時別忘了休息，給自己喘口氣，累的時候出去散散心是個好方法喔，未來我們應該很少有機會見面了，但不要忘了我們喔！網頁我做的很辛苦，拜託姿雯老師寫的時候我們還沒會考🤪
+</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 02</div>
+
+          <h3 class="message-author">張泰彥</h3>
+
+          <div class="message-placeholder">敘:當你看到這篇文章時，或許會有些感傷。三年就像是一剎那，我們都非常珍惜這時光.越接近畢業典禮。我們越希望時間再多一夏。無倫你心情如何，請看正文。
+
+正文:當你每做出一個選擇，就會形成一個點。隨著時間，這些點，會形成一條專屬於自己的人生線。這條線是不規則的，以後還會無限制的延伸，直到凋謝了為止。在這條線延伸的過程中，會與其他條線形成交點。這個點代表著你與他人的交流，承載著滿滿的回憶。但是，每條線都有自己的形成方式，難免會疏遠。祝大家以後還會形成交點，畢業快樂!
+
+後記:在畢業之前，把想講的話說給同學聽，不要留下遺憾。畢業後，大家可以互約互找，一起去玩，分享喜悅、揮灑青春。祝大家健健康康、鵬程萬里，大家都是我們最珍惜的國中同學。😉</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 03</div>
+
+          <h3 class="message-author">姿雯老師</h3>
+
+          <div class="message-placeholder">親愛的14班孩子們，還記得你們坐在台下專注聽講、認真畫重點的模樣，每次大小十字複習課程是大家又愛又恨的環節，總有人連三次站太慢需要上台屁股寫字😗還記得剛開始大喊抄筆記手很酸，後來不抄又哇哇叫說要恢復抄筆記，你們是天生M屬性，越累越愛嗎🤪還記得聖誕特輯大家利用正片後像做了各種創意作品（抽考時間：正片後像是視覺暫留還是視覺疲勞）、在減數分裂觀察卵細胞時煮了蛋花湯、在植物分類時做了水苔球，大家的植物還⋯活著嗎🤓
+
+沒想到這些都已經是兩年前的事了呀，時間真的過太快！各位會考戰士們，倒數162天，還！有！救！趕快把複習講義、或是之前抄的生物筆記拿出來唸，要記得錯題訂正最重要！這半年是真的很辛苦，但這些努力都是為了讓你有更多選擇，想要選隔壁那間學校或是要通勤一小時的學校，有好一點的成績，學校任你選～希望明年能夠收到你們滿意結果的好消息💐不過還是要說，不管未來你到哪間學校，你都還是你，那個獨一無二的你，希望能在高中找到你的熱情所在（學業、社團、課餘活動⋯），把生命活得更精彩，才是我所認識的、每一個很閃亮的14班小孩該有的樣子✨
+</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 04</div>
+
+          <h3 class="message-author">江宥哲</h3>
+
+          <div class="message-placeholder">時間一眨眼就過了三年，回想起剛入學的那一天，彷彿才是昨天的事。還記得當初的自己，或許因為不成熟，也或許因為不懂得如何與人相處，給大家留下了不太好的印象。但這三年裡，我也慢慢改變了許多，學著控制自己的情緒，學著理解別人的想法，也學著在相處中找到彼此適合的距離。這三年裡，班上難免會有爭吵、誤會，甚至有過彼此不理解的時候。有時候因為一點小事而鬧得不愉快，有時候也會因為想法不同而產生摩擦，但很慶幸的是，即使發生過許多不愉快，我們還是有一起笑過、鬧過，也有重新和好的時候。或許我們每個人的個性都不一樣，有人活潑，有人安靜，有人直率，也有人比較內向，但正因為這些不同，才讓我們的班級變得獨一無二。一路走來，我們一起經歷了許多事情，有開心的時刻，也有難過的回憶；有一起努力的日子，也有互相抱怨的時候。當時或許覺得平凡無奇，甚至希望時間趕快過去，但真正到了要分別的時候，才發現原來那些看似普通的日常，都成了往後難以再次擁有的回憶。三年的時間，說長不長，說短也不短。從一開始的陌生，到後來逐漸熟悉，再到如今即將各奔前程，這段日子終究要畫下句點。未來的我們或許會走向不同的道路，認識不同的人，也會有各自嶄新的生活，但我相信，這三年一定會是我們青春中值得珍藏的一部分。最後，希望大家未來都能平安順利，遇見更好的自己。即使畢業後不一定還能經常見面，也希望我們都不要忘記曾經一起度過的日子。謝謝這三年出現在我生命中的每一個人，無論曾經有過什麼樣的相處與回憶，都將成為我青春裡不可缺少的一部分。畢業快樂</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 05</div>
+
+          <h3 class="message-author">李昕蓉</h3>
+
+          <div class="message-placeholder">給314的話
+謝謝你們這三年的陪伴，很感謝你們這三年帶給我了許多的美好回憶，從一開始一年級的時候，剛開學黃品綺就忘記帶抹布跟我借，然後就莫名其妙認識了，在一開始我不認識你們的時候我都表現的很有禮貌，到了現在相處了三年一開口全都是幹話，但在這三年間我們也經歷過了許多點點滴滴，一年級的時候我們因為在田徑賽中大隊接力取得了晉級的機會而開心到跳了起來，還參與到了園遊會，二年級的時候我們班也一起參與了許多活動以及比賽，像是校慶運動會，雖然大隊接力因為交棒不順利而錯失了晉級機會，但那時候的你們已經很棒了！我們也一起參與了隔宿露營，那兩天一夜我們一起瘋一起玩一起團結的將任務完成，真的是讓我印象深刻，雖然我們沒有拿到我們所想要的目標精神總錦標🏆但你們也是很投入其中，好好享受這個兩天一夜的活動，就已經很不錯了！畢竟我們班就不是一個特別團結的班，每個人都有每個人的想法，但這就是我們和其他班不同的地方。在三年級之後我們一起參與了畢業旅行，在這三天兩夜裡我們共同創造了讓我永生難忘的回憶，第一天就有人把手機放在愛情海上面讓我笑個不停，還有第一天和我一起看棒球的大家們，不管是老師還是領隊還有314的大家，我真的很感謝你們讓我在這畢旅中留下了最大的回憶，第二天我被選上了值星班長，當我在管理秩序的時候你們都很配合的把隊伍排好，當時真的很感動我以為不會有人聽我講話，但真的很謝謝你們那時候的配合，雖然排好之後過沒多久又亂了😁那天我們也去了很多地方，雖然我們因為颱風封攤導致沒辦法去我們期待已久的沙灘躲避球以及沙雕比賽，而後面改去貓鼻頭，到了晚上我們去了墾丁大街，結果我們這組逛到一半還被其他領隊攔下來，放張采晴在前面走🤣還在吃飽飯準備回集合地點的時候遇到了領隊，跟他一起走回去的路上，還因為怕他打給最凶的總領隊，而把他沒丟進垃圾桶的垃圾撿起來幫他丟，我們還在當他買飲料的時候叫他加珍珠，結果其實那間沒有珍珠，而讓我們笑了老半天😁還差點拿不到房卡，最後在晚上的時候公布說要放颱風假而導致我們第三天行程沒辦法順利進行，必須一大早吃完早餐就要回學校了，而感到相當不捨😢要回飯店我們就開始回憶這幾天我們發生的種種事情，我們也一起唱了歌，還唱到腳抽筋🤣，原本大家說好要一起熬到明天早上，但因為真的太累就睡著了，在那個夜晚我把所有這幾天的回憶都想了一遍又一遍真的非常捨不得😢，謝謝你們這畢旅中帶給我的許多歡樂回憶，謝謝你們這三年所給我的許多陪伴與歡樂及情緒價值，希望這點又要能繼續延續到畢業甚至畢業之後，不管之後的我們是怎麼樣，你們永遠都要記得有我們的這段時光，希望在這三年間都過的快快樂樂、健健康康，我們在這點期間一起長大從原本的一年級小屁孩變成了三年級的成熟學長姐們，雖然還是一樣幼稚好動，但就是因為你們的好動性格以及幽默風趣，讓我在這三年間每天都過的開開心心，我們班就是個自得其樂的班級，就算在三年級這個準備會考的緊繃狀態，都能從中找到樂趣，讓我們班的氣氛都變得很歡樂，在之後路希望大家都過得順遂，不管發生了什麼事記得想起後面還有許多支持你們的人，勇敢去做不要害怕失敗，未來的路還很長，在這裡我在說聲一句謝謝你們，有你們真好，之後有緣會再相見！314的大家畢業快樂！🎓
+                  李昕蓉下台一鞠躬</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 06</div>
+
+          <h3 class="message-author">林沛岑</h3>
+
+          <div class="message-placeholder">1.咕咕嘎嘎
+2.這首三年的交響曲，獻給你們
+3. 畢業，就是你對這座建築擁有的所有賞味期限，在一夕之間全部過期
+4. 真正的告別，往往發生在誰也沒有察覺的時刻
+5.一定要記得Chill guy !
+6.six seven
+7.以前總嫌不開冷氣，運轉起來又催眠了無數個昏沉的第五節，但或許在某一天，冷氣電源被關閉，才意識到，下一個豐秋依舊會帶著西風穿越這條走廊，只是屆時站在這裡嫌熱的人，已經不再是我們了
+8. 人與人之間本就不是為了「永遠在一起」。有些人出現，只是為了陪你走過一段陡峭的上坡路，等到了山頂，風向變了，大家總要用不同方式，往不同的方向下山
+9.在將來，我們或許會變成instagram用戶，但不必為那感傷，因為我們在不知不覺中，早已把彼此悄悄刻進了典藏裡
+10.蘋果CEO
+11.值年生
+12.我所想起的是你的樣貌，比起我們之間的對話還要鮮明，你那笑著唱歌的臉十分鮮明，想一直注視著，但是我想在最後看見的事物，一定存在於你的夢中，歌頌著仍然不會消失的青春之歌吧。無法忘懷，所以我將奏響不會消失的歌啊。逐漸剝落的過去十分鮮明，未來十分先纖細，在流逝而過的日子裡，獻給對於時間鈍感的你--改寫自⟨怪獣の花唄⟩
+13. 朝著無法入睡的夜晚伸出了手， 再度延長那不眠之夜吧，睡不著啊，我仍然 ，想待在那種日子裡--⟨怪獣の花唄⟩
+14.彼時不知天高地厚，淨是誇下海口。至今仍難忘那滴落血液的漆黑。每多學會一個星名，我們便向成熟邁進一步。無法告訴任何人的祕密，正隨著年歲一個個堆疊。願望越是熾熱，便越是害怕沉入夢鄉--米津玄師⟨烏⟩
+15.將留言冊悄然鎖進桌屜，朝著澄澈湛藍的彼方遠去。今天，我們化作一隻愛做夢的烏鴉。沐浴在光中，重新踏上那條綿延的歸途。--米津玄師⟨烏⟩
+16.總以為畢業是為青春畫上一個圓滿的句點，但或許到那一天才發現，更像是一部被突然按了暫停鍵的電影，到處都是來不及收尾的伏筆
+17.結束バンド最高! ! !
+
+1.過去你曾說過的話語，至今依然深深觸動我的內心，化作一股暖流流淌在我心底，明明已知的事物僅僅做為知識就夠了，卻又不禁去探求自己也不明確的目標--⟨lulu.⟩
+2.「再見」兩個字聽著是如此令人痛心，直到現在依舊會因轉瞬即逝的晚霞駐足--⟨ヒッチコック⟩
+3.回過神來才發現我們，始終深深眷戀過去的自己
+4.成熟是一種明亮而不刺眼的光輝，一種圓潤而不膩耳的音響，一種不再需要對別人察言觀色的從容，一種終於停止向周圍申訴求告的大氣，一種不理會哄鬧的微笑，一種洗刷了偏激的淡漠，一種並不陡峭的高度--余秋雨⟪黃州突圍⟫
+5.設想很重要，對已發生的事進行設想，並按設想去辦，也許就能找到結果
+</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 07</div>
+
+          <h3 class="message-author">匿名</h3>
+
+          <div class="message-placeholder">我一直覺得很幸運可以來到十四班，遇見一群如此聰明、乖巧又活潑可愛的同學。先說聰明吧，當然不免俗地提到我們引以為傲的「全校班級排名第一壟斷事業」。我印象最深刻的是一次巫佩珊老師（黑黑）怕我們太驕傲，硬是把沒有第一的科目都念一遍，最後才說「嗯…這次的班級排名，還是跟以前一樣，就是有第一。」然後這時候就有一個人很可愛（應該是王冬雨）問老師說「老師～為甚麼第二名都一直換哪？」然後老師想了一下就回說：「對，他們那邊競爭比較激烈。所以我們更應該要維持住。」嘿嘿，如果不是一個聰明的班級，怎麼能這麼多次第一，讓老師都不知道要說甚麼了呢？再來是乖巧，其實我一直都覺得各科老師說我們班很乖不是假的。能放能收，該玩笑的時候玩笑，該認真的時候認真。有時候「螺絲鬆了」，再讓巫佩珊老師小罵一下，把它「轉緊」，確保我們時時走在正軌上。至於可愛呢？是來自那時候暑輔的時候我得去資優班（等一下，好像暴露身分了），後來班上有同學傳給我看你們做麻糬的照片，不知道是不是太久沒看到大家，我那時候腦中冒出的真的是「大家都好可愛喔！」照片裡的你們，是那種洋溢著青春與純真的笑容。我想謝謝國中這三年，班上那些對我「粉好」的同學，我有時候因為一些奇奇怪怪的活動而沒有上到課，你們很熱心的借我筆記，我不懂的地方還努力的解釋給我聽，有了你們，是我繼續維持課業的很大助力。其實這段旅程我自己也成長了很多，國一一開始，我算是比較木訥寡言，和大家比較有距離感。後來慢慢的學會應答流暢，不再當「句點哥」，也慢慢能和大家打成一片，融入十四班大家庭。可惜的是，緣分讓我們注定相遇，卻也讓我們注定分別。或許一些同學我之後還有聯絡，也或許一些同學，我們之後就再也不會遇到了。所以，我想在這裡衷心的祝福：到了高中職階段，我們都能繼續發揮所長，並且找到自己的熱愛。遇到挫折或是不順心的時候，就放幸福的臉這首歌，然後邊聽邊回來看看我們十四班以前的照片，就會發現大家真的很可愛！心情就會跟著好起來了！畢業了以後，我們也要向俄羅斯的鄂「畢」河、「葉」尼塞河和「勒」那河一樣，無畏地流往北極海，流往屬於我們的未來。謝謝你們，讓我國中到現在為止的兩年半，都充滿了笑聲和歡樂。往後，我回憶起國中生活的時候，將會有數不清的溫暖回憶，湧入心中。接下來的半年，我會好好珍惜和大家相處的每一天！</div>
+
+        </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 08</div>
+
+          <h3 class="message-author">余家騰</h3>
+
+          <div class="message-placeholder">某顆星球，日出了。是高低成層的峻嶺，湍急的瀑布肆意濺起白珠，地殼正變動著。大地伴著戰鼓般轟鳴聲作響，日光輕輕綴飾山脊的邊緣 。望回看，卻是廣袤的平原，蒙上尚未褪去淡淡的星空，彷彿是事不關己的低調隱士。縹緲的沙岸、蜿蜒的溪流，多麼閒適。隱隱約約是遠方的山襯起了深度，是穩重的山兒，多麼泰然。觀者心中不免泛起一絲感慨。 
+三年了。
+回憶或許也像岩石。
+經時光膠結、負擔壓密，是層次豐富而厚實的沉積岩；熱鐵烙膚的回憶則轉為情緒的力量壓抑，或許噴發，或許沉澱，爾後冷卻在深藏的心中，是火成岩；無論何種，都可能被大腦薰陶美化、可能被負面能量扭曲得不願再想起，是與現實有落差的變質岩。
+岩群隨著滄海桑田、被生命間的際遇交互作用風化，縫隙在時光凝固下而撐開破裂，更可能被吹拂的思緒侵蝕，造成零碎的岩屑。這些碎屑再遭時間的長河搬運，搬運至曾經在我人生裡美好的烏托邦──搬運到自由路上，在運動會跑又跳的那兒，在居仁和同學哈啦的那兒；搬運到義大、城市商旅、墾丁大街（……之類等等的）──在那兒堆積，堆積成閃爍金光的旖旎沙灘。
+「過往」是多麼美好，我希望自己別再眷戀這些石子，令他們待在舊地吧，待回首時，自然會再次映照在心裡；經風吹雨打而依然屹立於心的基岩，才是更堅固，更有價值的，是自然的藝術品。不是嗎？
+……或許如此。但我就是捨不得啦。好想再回到那些時候啊。我好想跟朋友交情變得更好，我好想完整殘缺一角的畢旅，我好想重來一次，不想長大。
+就是任性。但時光不會復返的。還是順其自然吧，活在當下，回憶順著自然，會出奇不意地返照在某個無心的思緒空隙間。
+（再加上不想再準備一次會考，所以算了。）
+各式星球有形形色色的地質風貌，或許這段時光並非人生中的基岩，但不刺眼的閃耀沙粒，也有其迷人之處。且地層景觀並非一成不變。曾經這裡是跌宕起伏的懸崖峭壁，起伏了過往的心境；曾經這裡怪石嶙峋，是各式各樣的人際；曾經這裡層巒疊嶂，印證了曾經的努力如山般高，如脈般綿延。又或許一天，心胸會如無際平原般豁達，或如屹立的山般沉穩，如蜿蜒溪流般變化自如。
+等這次地形的變動告一段落，下一次日出又是怎樣的形狀呢。
+觀者，不明的綠頭鴨，思索著。
+寫了一堆，還提到地科，真是抱歉呢。</div>
+                 </article>
+
+        <article class="message-card">
+
+          <div class="message-number">NOTE 09</div>
+
+          <h3 class="message-author">陳品叡</h3>
+
+          <div class="message-placeholder">https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwFicVZMBlGXhN1E2TA5mgAwJlKHXqsK8kLtvpBQI8fA&s=10</div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 34間留言房間 -->
+
+  <section class="section" id="rooms">
+
+    <div class="section-inner">
+
+      <div class="section-heading">
+
+        <h2>OUR LITTLE ROOMS</h2>
+
+        <p>三十四個房間，三十四份回憶。</p>
+
+        <div class="heading-decoration"></div>
+
+      </div>
+
+      <p class="intro-note">
+
+        點進一間房間，留下你的名字和想說的話。
+
+      </p>
+
+      <div class="rooms-grid" id="roomsGrid"></div>
+
+    </div>
+
+  </section>
+
+  <!-- 留言視窗 -->
+
+  <div class="modal" id="roomModal">
+
+    <div class="modal-box">
+
+      <button class="modal-close" id="closeModal">×</button>
+
+      <div class="modal-title" id="modalTitle">ROOM 01</div>
+
+      <div class="modal-sub">A LITTLE MEMORY FOR US</div>
+
+      <label class="field-label" for="visitorName">你的暱稱</label>
+
+      <input
+
+        id="visitorName"
+
+        type="text"
+
+        maxlength="24"
+
+        placeholder="寫下你的名字..."
+
+      >
+
+      <label class="field-label" for="visitorMessage">想留下的話</label>
+
+      <textarea
+
+        id="visitorMessage"
+
+        maxlength="600"
+
+        placeholder="把回憶留在這裡吧..."
+
+      ></textarea>
+
+      <button class="send" id="sendMessage">
+
+        留下這份回憶
+
+      </button>
+
+      <div class="notes-title">這間房間的小紙條</div>
+
+      <div id="notesList"></div>
+
+      <p class="storage-note">
+
+        目前留言儲存在使用者自己的瀏覽器中。
+
+        不同裝置之間不會自動同步。
+
+        若要讓全班共同查看留言，需要另外連接雲端資料庫。
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- 照片庫 -->
+
+  <section class="section" id="photos">
+
+    <div class="section-inner">
+
+      <div class="section-heading">
+
+        <h2>PHOTO ALBUM</h2>
+
+        <p>相簿裡，裝著我們的青春。</p>
+
+        <div class="heading-decoration"></div>
+
+      </div>
+
+      <div class="photo-card">
+
+        <div class="photo-title">
+
+          OUR DAYS, OUR STORIES!
+
+        </div>
+
+        <p class="photo-description">
+
+          那些一起拍下的照片、一起經歷的事情，<br>
+
+          都值得被好好保存。
+
+        </p>
+
+        <a
+
+          class="drive-link"
+
+          href="https://drive.google.com/drive/folders/1eF6xPW9OxDbafsnegkPIbSof-iatBLCY"
+
+          target="_blank"
+
+          rel="noopener noreferrer"
+
+        >
+
+          OPEN OUR PHOTO ALBUM
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <div class="footer-title">CJJH · CLASS 314</div>
+
+    <div class="footer-sub">
+
+      我們的故事，還會一直被記得。
+
+    </div>
+
+    <div class="footer-copy">
+
+      MADE WITH MEMORIES · 2026
+
+    </div>
+
+  </footer>
+
+</div>
+
+<script>
+
+/* 密碼入口 */
+
+const CORRECT_PASSWORD = "chill guy";
+
+const WRONG_PASSWORD_URL =
+
+"https://m.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1&pp=ygUJ55Ge5YWL5pCWoAcB&ra=m";
+
+function enterSite(){
+
+  const value = document
+
+    .getElementById("password")
+
+    .value
+
+    .trim()
+
+    .toLowerCase();
+
+  if(value === CORRECT_PASSWORD){
+
+    document.getElementById("gate").hidden = true;
+
+    document.getElementById("site").style.display = "block";
+
+    window.scrollTo(0,0);
+
+  }else{
+
+    window.location.href = WRONG_PASSWORD_URL;
+
+  }
+
+}
+
+document
+
+  .getElementById("enterButton")
+
+  .addEventListener("click",enterSite);
+
+document
+
+  .getElementById("password")
+
+  .addEventListener("keydown",event=>{
+
+    if(event.key==="Enter") enterSite();
+
+  });
+
+/* 建立34間房間 */
+
+const roomsGrid = document.getElementById("roomsGrid");
+
+for(let i=1;i<=34;i++){
+
+  const button=document.createElement("button");
+
+  button.type="button";
+
+  button.className="room";
+
+  const number=document.createElement("span");
+
+  number.className="room-number";
+
+  number.textContent=String(i).padStart(2,"0");
+
+  const caption=document.createElement("span");
+
+  caption.className="room-caption";
+
+  caption.textContent="小小留言";
+
+  button.append(number,caption);
+
+  button.addEventListener("click",()=>{
+
+    openRoom(i);
+
+  });
+
+  roomsGrid.appendChild(button);
+
+}
+
+/* 留言系統 */
+
+let activeRoom=null;
+
+const modal=document.getElementById("roomModal");
+
+function storageKey(room){
+
+  return "cjjh314_room_"+room;
+
+}
+
+function getNotes(room){
+
+  try{
+
+    return JSON.parse(
+
+      localStorage.getItem(storageKey(room)) || "[]"
+
+    );
+
+  }catch{
+
+    return [];
+
+  }
+
+}
+
+function openRoom(room){
+
+  activeRoom=room;
+
+  document.getElementById("modalTitle").textContent=
+
+    "ROOM "+String(room).padStart(2,"0");
+
+  document.getElementById("visitorName").value="";
+
+  document.getElementById("visitorMessage").value="";
+
+  renderNotes();
+
+  modal.classList.add("open");
+
+}
+
+function closeRoom(){
+
+  modal.classList.remove("open");
+
+}
+
+document
+
+  .getElementById("closeModal")
+
+  .addEventListener("click",closeRoom);
+
+modal.addEventListener("click",event=>{
+
+  if(event.target===modal) closeRoom();
+
+});
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape") closeRoom();
+
+});
+
+/* 顯示留言 */
+
+function renderNotes(){
+
+  const list=document.getElementById("notesList");
+
+  list.replaceChildren();
+
+  const notes=getNotes(activeRoom);
+
+  if(notes.length===0){
+
+    const empty=document.createElement("div");
+
+    empty.className="note-empty";
+
+    empty.textContent="這裡還沒有小紙條，等你來寫下第一張！";
+
+    list.appendChild(empty);
+
+    return;
+
+  }
+
+  notes.forEach(note=>{
+
+    const item=document.createElement("div");
+
+    item.className="note-item";
+
+    const name=document.createElement("div");
+
+    name.className="note-name";
+
+    name.textContent=note.name+" 寫下了：";
+
+    const body=document.createElement("div");
+
+    body.className="note-body";
+
+    body.textContent=note.text;
+
+    item.append(name,body);
+
+    list.appendChild(item);
+
+  });
+
+}
+
+/* 儲存留言 */
+
+document
+
+  .getElementById("sendMessage")
+
+  .addEventListener("click",()=>{
+
+    if(activeRoom===null) return;
+
+    const name=
+
+      document.getElementById("visitorName").value.trim()
+
+      ||"匿名";
+
+    const text=
+
+      document.getElementById("visitorMessage").value.trim();
+
+    if(!text){
+
+      document.getElementById("visitorMessage").focus();
+
+      return;
+
+    }
+
+    const notes=getNotes(activeRoom);
+
+    notes.push({
+
+      name:name,
+
+      text:text
+
+    });
+
+    try{
+
+      localStorage.setItem(
+
+        storageKey(activeRoom),
+
+        JSON.stringify(notes)
+
+      );
+
+      document.getElementById("visitorName").value="";
+
+      document.getElementById("visitorMessage").value="";
+
+      renderNotes();
+
+    }catch{
+
+      alert("留言儲存失敗，請檢查瀏覽器儲存空間。");
+
+    }
+
+  });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://rxwaaqsbrqqbdknvjytf.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_i7rgqnrA4bwjWz7EpM5OSA_jdopkJxw";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+</script>
+</body>
+
+</html>
